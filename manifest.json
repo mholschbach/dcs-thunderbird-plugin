@@ -1,0 +1,20 @@
+{
+    "manifest_version": 2,
+    "name": "DCS Thunderbird Plugin",
+    "description": "A basic Hello World example extension!",
+    "version": "0.1",
+    "author": "Michael Holschbach",
+    "browser_specific_settings": {
+        "gecko": {
+            "id": "dcs-tb-plugin@mihoco.de",
+            "strict_min_version": "128.0"
+        }
+    },
+    "message_display_action": {
+        "default_popup": "messagePopup/popup.html",
+        "default_title": "DCS"
+    },
+    "permissions": [
+        "messagesRead"
+    ]
+}
