@@ -1,6 +1,9 @@
 .grid-container {
     display: grid;
     grid-template-columns: 1fr 6fr;
+    height: 400px;
+    overflow-y: scroll; /* Always show scrollbar */
+    font-size: 13px;
 }
 
 .header {
