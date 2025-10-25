@@ -2,7 +2,7 @@
     "manifest_version": 2,
     "name": "DCS Thunderbird Plugin",
     "description": "Find and display Data Centric Security (DCS) metadata from emails.",
-    "version": "0.2",
+    "version": "0.3",
     "author": "Michael Holschbach",
     "browser_specific_settings": {
         "gecko": {
@@ -10,9 +10,12 @@
             "strict_min_version": "128.0"
         }
     },
+    "background": {
+        "page": "background/background.html"
+    },
     "message_display_action": {
         "default_popup": "messagePopup/popup.html",
-        "default_title": "DCS",
+        "default_title": "DCS Binding Data",
         "default_icon": "images/dcs-32px.png" 
     },
     "permissions": [
