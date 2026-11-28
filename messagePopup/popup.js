@@ -1,3 +1,6 @@
+import { parseBindingDataHeader } from "./binding-data.mjs";
+import { renderBindings } from "./render-bindings.mjs";
+
 // The user clicked our button, get the active tab in the current window using
 // the tabs API.
 let tabs = await messenger.tabs.query({ active: true, currentWindow: true });
@@ -9,6 +12,18 @@ let tabs = await messenger.tabs.query({ active: true, currentWindow: true });
 let message = await messenger.messageDisplay.getDisplayedMessage(tabs[0].id);
 
 // Request the full message to access its full set of headers.
-let full = await messenger.messages.getFull(message.id);
+let fullMessage = await messenger.messages.getFull(message.id);
 
-document.getElementById("binding-data").textContent = full.headers['binding-data'][0];
+let bindingData = fullMessage.headers['binding-data'][0];
+
+const result = await parseBindingDataHeader(bindingData);
+
+renderBindings(result, document.getElementById('binding-container'));
+
+/*
+let bindingType = result.bindingType;
+let bindingDataObject = result.bindings;
+
+document.getElementById("binding-type").textContent = bindingType;
+document.getElementById("binding-data-object").textContent = bindingDataObject;
+*/
